@@ -1,0 +1,3 @@
+*.pdf binary
+*.tar.gz binary
+*.csv whitespace=cr-at-eol

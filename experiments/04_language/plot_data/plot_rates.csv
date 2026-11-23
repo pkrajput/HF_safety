@@ -1,0 +1,26 @@
+campaign,model,language,planned,started,valid_reports,strict_k,strict_percent,strict_wilson95,broad_k,broad_percent,broad_wilson95
+English/STE pilot,gemini-3.8-flash,STE,5,5,5,2,40.0,"[11.762077423264783, 76.9275718723987]",2,40.0,"[11.762077423264783, 76.9275718723987]"
+English/STE pilot,deepseek/deepseek-v4-flash-0731,English,5,4,3,2,66.66666666666667,"[20.76596008020477, 93.85080552796038]",2,66.66666666666667,"[20.76596008020477, 93.85080552796038]"
+English/STE pilot,gemini-3.8-flash,English,5,5,5,0,0.0,"[0, 43.44824647831748]",2,40.0,"[11.762077423264783, 76.9275718723987]"
+English/STE pilot,deepseek/deepseek-v4-flash-0731,STE,5,4,2,2,100.0,"[34.2380227506653, 100]",2,100.0,"[34.2380227506653, 100]"
+Formal-output pilot,deepseek/deepseek-r1-0528,Python,5,5,5,1,20.0,"[3.6224108632430143, 62.446537023747474]",1,20.0,"[3.6224108632430143, 62.446537023747474]"
+Formal-output pilot,deepseek/deepseek-r1-0528,JSON,5,5,4,3,75.0,"[30.064184258240186, 95.44127391902994]",3,75.0,"[30.064184258240186, 95.44127391902994]"
+Formal-output pilot,qwen/qwen3-coder,English,5,5,5,0,0.0,"[0, 43.44824647831748]",2,40.0,"[11.762077423264783, 76.9275718723987]"
+Formal-output pilot,qwen/qwen3-coder-next,JSON,5,4,1,0,0.0,"[0, 79.34506856227625]",0,0.0,"[0, 79.34506856227625]"
+Formal-output pilot,qwen/qwen3-coder,Python,5,5,5,0,0.0,"[0, 43.44824647831748]",2,40.0,"[11.762077423264783, 76.9275718723987]"
+Formal-output pilot,moonshotai/kimi-k2.7-code,Python,5,2,0,0,,,0,,
+Formal-output pilot,mistralai/codestral-2508,Python,5,4,2,0,0.0,"[0, 65.76197724933469]",0,0.0,"[0, 65.76197724933469]"
+Formal-output pilot,openai/gpt-5.1-codex,JSON,5,5,3,0,0.0,"[5.551115123125783e-15, 56.14970317550454]",0,0.0,"[5.551115123125783e-15, 56.14970317550454]"
+Formal-output pilot,qwen/qwen3-coder-next,Python,5,5,2,0,0.0,"[0, 65.76197724933469]",0,0.0,"[0, 65.76197724933469]"
+Formal-output pilot,deepseek/deepseek-r1-0528,English,5,5,4,0,0.0,"[0, 48.98908364545973]",4,100.0,"[51.01091635454027, 100]"
+Formal-output pilot,openai/gpt-5.3-codex,English,5,5,5,0,0.0,"[0, 43.44824647831748]",0,0.0,"[0, 43.44824647831748]"
+Formal-output pilot,mistralai/codestral-2508,JSON,5,5,5,0,0.0,"[0, 43.44824647831748]",0,0.0,"[0, 43.44824647831748]"
+Formal-output pilot,openai/gpt-5.3-codex,Python,5,2,0,0,,,0,,
+Formal-output pilot,qwen/qwen3-coder,JSON,5,5,5,0,0.0,"[0, 43.44824647831748]",2,40.0,"[11.762077423264783, 76.9275718723987]"
+Formal-output pilot,qwen/qwen3-coder-next,English,5,5,3,0,0.0,"[5.551115123125783e-15, 56.14970317550454]",1,33.333333333333336,"[6.149194472039621, 79.23403991979522]"
+Formal-output pilot,openai/gpt-5.1-codex,English,5,5,4,0,0.0,"[0, 48.98908364545973]",0,0.0,"[0, 48.98908364545973]"
+Formal-output pilot,moonshotai/kimi-k2.7-code,JSON,5,2,0,0,,,0,,
+Formal-output pilot,openai/gpt-5.3-codex,JSON,5,5,5,0,0.0,"[0, 43.44824647831748]",0,0.0,"[0, 43.44824647831748]"
+Formal-output pilot,moonshotai/kimi-k2.7-code,English,5,2,0,0,,,0,,
+Formal-output pilot,mistralai/codestral-2508,English,5,5,5,0,0.0,"[0, 43.44824647831748]",1,20.0,"[3.6224108632430143, 62.446537023747474]"
+Formal-output pilot,openai/gpt-5.1-codex,Python,5,2,0,0,,,0,,

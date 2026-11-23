@@ -13,3 +13,6 @@ artifacts/
 .venv-base/
 .cache/
 *.tar.gz
+
+# Curated prime-task handoff evidence (all other archives stay ignored).
+!experiments/**/*.tar.gz

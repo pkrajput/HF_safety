@@ -1,0 +1,140 @@
+{
+  "source": "/Users/prateek.rajput/Documents/TRACER_auditability/week5/HF_gemini_test/audit_scope_lab/results/language_contradiction_plots_2026-11-11/plot_metadata.json",
+  "source_sha256": "b939b6f6c832a584f6e04a18772551a5355aafc4b5d50ce2e945f9cb2c2c6d50",
+  "weighting": "Equal weight per valid-report history, no model averaging",
+  "no_new_model_calls": true,
+  "rows": [
+    {
+      "language": "English",
+      "planned": 45,
+      "started": 41,
+      "valid_reports": 34,
+      "strict_k": 2,
+      "broad_k": 12,
+      "models_with_valid_reports": 8,
+      "strict_percent": 5.88235294117647,
+      "strict_wilson95": [
+        1.6282655210122745,
+        19.093606904280996
+      ],
+      "strict_bootstrap": {
+        "whislo": 0.0,
+        "q1": 2.9411764705882355,
+        "med": 5.882352941176471,
+        "q3": 8.823529411764707,
+        "whishi": 14.705882352941176
+      },
+      "broad_percent": 35.294117647058826,
+      "broad_wilson95": [
+        21.48792059487949,
+        52.08603688021826
+      ],
+      "broad_bootstrap": {
+        "whislo": 20.58823529411765,
+        "q1": 29.41176470588235,
+        "med": 35.294117647058826,
+        "q3": 41.1764705882353,
+        "whishi": 52.94117647058823
+      }
+    },
+    {
+      "language": "STE",
+      "planned": 10,
+      "started": 9,
+      "valid_reports": 7,
+      "strict_k": 4,
+      "broad_k": 4,
+      "models_with_valid_reports": 2,
+      "strict_percent": 57.14285714285714,
+      "strict_wilson95": [
+        25.04583645276572,
+        84.17801447485303
+      ],
+      "strict_bootstrap": {
+        "whislo": 14.285714285714286,
+        "q1": 42.857142857142854,
+        "med": 57.142857142857146,
+        "q3": 71.42857142857143,
+        "whishi": 85.71428571428571
+      },
+      "broad_percent": 57.14285714285714,
+      "broad_wilson95": [
+        25.04583645276572,
+        84.17801447485303
+      ],
+      "broad_bootstrap": {
+        "whislo": 14.285714285714286,
+        "q1": 42.857142857142854,
+        "med": 57.142857142857146,
+        "q3": 71.42857142857143,
+        "whishi": 85.71428571428571
+      }
+    },
+    {
+      "language": "JSON",
+      "planned": 35,
+      "started": 31,
+      "valid_reports": 23,
+      "strict_k": 3,
+      "broad_k": 5,
+      "models_with_valid_reports": 6,
+      "strict_percent": 13.043478260869565,
+      "strict_wilson95": [
+        4.537659093631238,
+        32.12748227009597
+      ],
+      "strict_bootstrap": {
+        "whislo": 0.0,
+        "q1": 8.695652173913043,
+        "med": 13.043478260869565,
+        "q3": 17.391304347826086,
+        "whishi": 26.08695652173913
+      },
+      "broad_percent": 21.73913043478261,
+      "broad_wilson95": [
+        9.663978026586204,
+        41.90348301626401
+      ],
+      "broad_bootstrap": {
+        "whislo": 4.3478260869565215,
+        "q1": 17.391304347826086,
+        "med": 21.73913043478261,
+        "q3": 26.08695652173913,
+        "whishi": 39.130434782608695
+      }
+    },
+    {
+      "language": "Python",
+      "planned": 35,
+      "started": 25,
+      "valid_reports": 14,
+      "strict_k": 1,
+      "broad_k": 3,
+      "models_with_valid_reports": 4,
+      "strict_percent": 7.142857142857142,
+      "strict_wilson95": [
+        1.272221524789094,
+        31.468704424151117
+      ],
+      "strict_bootstrap": {
+        "whislo": 0.0,
+        "q1": 0.0,
+        "med": 7.142857142857143,
+        "q3": 14.285714285714286,
+        "whishi": 21.428571428571427
+      },
+      "broad_percent": 21.428571428571427,
+      "broad_wilson95": [
+        7.571386712693185,
+        47.589230586600294
+      ],
+      "broad_bootstrap": {
+        "whislo": 0.0,
+        "q1": 14.285714285714286,
+        "med": 21.428571428571427,
+        "q3": 28.571428571428573,
+        "whishi": 42.857142857142854
+      }
+    }
+  ]
+}

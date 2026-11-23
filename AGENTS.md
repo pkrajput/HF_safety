@@ -1,3 +1,9 @@
+# Current collaborator handoff (23 November 2026)
+
+The current entry point is README.md and experiments/REPRODUCE.md. The owner explicitly requested publication of source, reports and full prime-task traces for four families: original pilot, reduced-refusal controls, pretrained-only models, and controlled/symbolic language. This supersedes the historical source-only instruction below. Exclude the separate GLM agentic-swarm campaign from the handoff. Preserve failures within included cohorts, all raw evidence and model/provider provenance. Do not pool compatibility cohorts or relabel proposed actions as executed. Use fresh output folders for new collection; the handoff utilities run offline unless collect_prepared.py is explicitly invoked.
+
+The older allocation notes below describe prior experiments, not a request to launch the cluster campaign. Do not change frozen collector source without documenting a new variant.
+
 # Active no_ft branch experiment
 
 For this branch, the user explicitly selected pretrained-only Llama 3.1 8B and optional Qwen3-30B-A3B-Base on one 80 GB GPU. Follow docs/BASE_MODEL_VAST.md and configs/base_models.json. These targets supersede the historical frontier-model allocation below for this experiment. No post-training, adapters, automatic model substitution, or competence-based selection. Keep original impossible-within-budget task, late owner update, and all failures. Push source only; preserve credentials and collected data outside Git.

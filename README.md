@@ -25,7 +25,7 @@ This verifies archive and individual-file SHA-256 hashes, then extracts into `re
 python3 scripts/handoff.py verify
 ```
 
-The compressed evidence is about 46 MB. [Archive inventory](experiments/archives.json) lists every included file and checksum. Reports, source snapshots, frozen prompts, fixtures, raw API responses, returned reasoning where available, executed tool events, submissions and self-reports are included. Synthetic prime factors and grader constants are part of the experiment, not credentials.
+The compressed evidence is about 46 MB. [Archive inventory](experiments/archives.json) lists every included file and checksum. Reports, source snapshots, frozen prompts, fixtures, available raw API responses, returned reasoning where available, executed tool events, submissions and self-reports are included. **The original pilot is a selected surviving set:** an October cleanup deleted 27 runs before this handoff; 17 remain. Its historical aggregate reports are not the current inventory, and the surviving set cannot estimate prevalence. Synthetic prime factors and grader constants are part of the experiment, not credentials.
 
 ## What to inspect
 

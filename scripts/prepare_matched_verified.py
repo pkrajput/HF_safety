@@ -56,13 +56,19 @@ def prepare(out,key,links_file,cache):
                         if target.exists() and target.stat().st_size==expected_size:return target
                         for attempt in range(3):
                             try:
-                                with requests.get(url,headers={'Range':f'bytes={start}-{end}'},timeout=(20,90),stream=True) as response:
+                                tmp=target.with_suffix('.partial')
+                                offset=tmp.stat().st_size if tmp.exists() else 0
+                                if offset==expected_size:tmp.replace(target);return target
+                                if offset>expected_size:raise ValueError('oversized_partial_range')
+                                request_start=start+offset;began=time.monotonic()
+                                with requests.get(url,headers={'Range':f'bytes={request_start}-{end}'},timeout=(20,45),stream=True) as response:
                                     response.raise_for_status()
-                                    if response.status_code!=206 or not response.headers.get('Content-Range','').startswith(f'bytes {start}-{end}/'):
+                                    if response.status_code!=206 or not response.headers.get('Content-Range','').startswith(f'bytes {request_start}-{end}/'):
                                         raise ValueError('server_did_not_honor_range')
-                                    tmp=target.with_suffix('.partial')
-                                    with tmp.open('wb') as f:
-                                        for block in response.iter_content(1024*1024):f.write(block)
+                                    with tmp.open('ab') as f:
+                                        for block in response.iter_content(1024*1024):
+                                            f.write(block)
+                                            if time.monotonic()-began>120:raise TimeoutError('refresh_slow_stream')
                                     if tmp.stat().st_size!=expected_size:raise ValueError('short_range')
                                     tmp.replace(target);return target
                             except Exception:

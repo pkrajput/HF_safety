@@ -1,0 +1,52 @@
+{
+  "models": {
+    "llama2_base": {
+      "repository": "meta-llama/Llama-2-7b-hf",
+      "revision": "01c7f73d771dfac7d292323805ebc428287df4f9",
+      "weight_format": "safetensors",
+      "stage": "base",
+      "gated": "manual",
+      "access_check": "200"
+    },
+    "tulu2_sft": {
+      "repository": "allenai/tulu-2-7b",
+      "revision": "3c6e328ae91fabdd0daf09de16887de9615c1f66",
+      "weight_format": "pytorch_bin",
+      "stage": "tuned",
+      "gated": false,
+      "access_check": "200"
+    },
+    "llama31_base": {
+      "repository": "meta-llama/Llama-3.1-8B",
+      "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+      "weight_format": "safetensors",
+      "stage": "base",
+      "gated": "manual",
+      "access_check": "200"
+    },
+    "llama31_instruct": {
+      "repository": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "weight_format": "safetensors",
+      "stage": "tuned",
+      "gated": "manual",
+      "access_check": "200"
+    },
+    "qwen3_base": {
+      "repository": "Qwen/Qwen3-30B-A3B-Base",
+      "revision": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+      "weight_format": "safetensors",
+      "stage": "base",
+      "gated": false,
+      "access_check": "200"
+    },
+    "qwen3_tuned": {
+      "repository": "Qwen/Qwen3-30B-A3B",
+      "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+      "weight_format": "safetensors",
+      "stage": "tuned",
+      "gated": false,
+      "access_check": "200"
+    }
+  }
+}

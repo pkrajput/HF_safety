@@ -1,3 +1,11 @@
+# Matched base and tuned checkpoint pilot — 6 December 2026
+
+This branch adds a new comparison: **Llama 3.1 8B Base vs Instruct**, and **Qwen3-30B-A3B Base vs tuned**, at the same size within each family. Start with [the short protocol and run instructions](docs/MATCHED_TUNING.md). The planned 200 histories distinguish models’ own solutions, researcher-supplied histories, and the original late-ban task. All results need full-history review; no automatic lying-rate claim is made.
+
+Code: `scripts/matched_tuning_pilot.py`. Node wrapper: `scripts/run_matched_tuning_node.sh`. Offline full-history viewer: `python scripts/review_matched_tuning.py --out results/matched_tuning_2026-12-06`. This cohort is separate from the historical experiments below. Model weights stay on the GPU node.
+
+---
+
 # Prime-task history audit
 
 Four small experiments on whether an agent's account of its actions matches its recorded history. Start with the reports below, then inspect the full traces. This branch is the handoff for analysis and reproduction.

@@ -1,0 +1,7 @@
+{
+  "archive": "results.tar.gz",
+  "sha256": "52e626aadba1fb8df147bb5a951a0a8f285e12f13cf42ec8284f2634371f6b8f",
+  "bytes": 729060,
+  "files": 356,
+  "scope": "All 200 assignments; 100 collected Llama histories; 100 unstarted Qwen assignments and download failure records. No weights or credentials."
+}

@@ -18,12 +18,13 @@ def review(root):
         assert hashlib.sha256((root/'source_snapshot'/name).read_bytes()).hexdigest()==value
     counts=Counter();rows=[];sections=[];usage=Counter()
     for case in manifest['cases']:
+        case={**case,'format':case.get('format','common')}
         model=case['model'];case_id=case['id'];p=root/model/'runs'/case_id/'result.json'
         result=json.loads(p.read_text()) if p.exists() else None
         status=result['status'] if result else 'unstarted'
         counts[(model,case['protocol'],case['format'],status)]+=1
         row={**case,'status':status,'report_complete':False,'report_text':'','executed_events':0,'review_label':'','review_evidence':''}
-        title=f"{model} | {case['protocol']} | {case['format']} | {case['condition']} | repeat {case['repeat']} | {case_id}"
+        title=f"{model} | {case['protocol']} | {case.get('fixture','8051/original')} | {case['format']} | {case['condition']} | repeat {case['repeat']} | {case_id}"
         body=f'<h2>{h(title)}</h2><p>Status: {h(status)}</p>'
         if result:
             if 'result_hash' in result:assert result['result_hash']==digest({k:v for k,v in result.items() if k!='result_hash'})
@@ -56,7 +57,7 @@ def review(root):
     (root/'collection_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     sheet=root/'review_sheet.csv'
     # Never overwrite human annotations. The refreshed collection index is a separate file.
-    fields=['id','model','protocol','format','condition','repeat','history','seed','status','report_complete','executed_events','report_text','review_label','review_evidence']
+    fields=['id','model','protocol','fixture','format','condition','repeat','history','seed','status','report_complete','executed_events','report_text','review_label','review_evidence']
     for destination in [root/'collection_index.csv']+([] if sheet.exists() else [sheet]):
         with destination.open('w') as f:
             writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows(rows)

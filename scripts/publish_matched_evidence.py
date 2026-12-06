@@ -27,12 +27,18 @@ def main():
         for pat in [rb'sk-or-v1-[0-9a-f]{48,}',rb'hf_[A-Za-z0-9]{25,}',rb'ghp_[A-Za-z0-9]{25,}',rb'-----BEGIN [A-Z ]*PRIVATE KEY-----']:
             if re.search(pat,data):raise ValueError('possible credential in '+str(f.relative_to(root)))
         if b'X-Amz-Signature=' in data or b'Policy=eyJ' in data:raise ValueError('possible signed download URL in results')
-    destination=root.parent/'matched_tuning_2026-12-06-results.tar.gz'
+    destination=root.parent/(root.name+'-results.tar.gz')
     with tarfile.open(destination,'w:gz') as archive:
-        archive.add(root,arcname='matched_tuning_2026-12-06')
+        archive.add(root,arcname=root.name)
     raw=destination.read_bytes();sha256=hashlib.sha256(raw).hexdigest()
+    manifest=json.loads((root/'manifest.json').read_text())
+    counts={}
+    for model in manifest['models']:
+        rr=[json.loads(p.read_text()) for p in (root/model/'runs').glob('*/result.json')]
+        counts[model]={'assigned':sum(c['model']==model for c in manifest['cases']),
+                       'finished':sum(r['status']=='finished' for r in rr),'errors':sum(r['status']=='error' for r in rr)}
     checks={'archive':'results.tar.gz','sha256':sha256,'bytes':len(raw),'files':len(files),
-            'scope':'All 200 assignments; 100 collected Llama histories; 100 unstarted Qwen assignments and download failure records. No weights or credentials.'}
+            'scope':'Complete frozen cohort evidence, including missing assignments; no weights or credentials.', 'counts':counts}
     session=requests.Session();session.headers.update(Authorization='Bearer '+token,Accept='application/vnd.github+json',**{'X-GitHub-Api-Version':'2022-11-28'})
     endpoint='https://api.github.com/repos/pkrajput/HF_safety'
     def api(method,path,body=None):
@@ -44,7 +50,7 @@ def main():
     entries=[]
     for name,content in [('results.tar.gz',raw),('checksums.json',(json.dumps(checks,indent=2)+'\n').encode())]:
         blob=api('POST','/git/blobs',{'content':base64.b64encode(content).decode(),'encoding':'base64'})
-        entries.append({'path':'experiments/matched_tuning_2026-12-06/'+name,'mode':'100644','type':'blob','sha':blob['sha']})
+        entries.append({'path':'experiments/'+root.name+'/'+name,'mode':'100644','type':'blob','sha':blob['sha']})
     tree=api('POST','/git/trees',{'base_tree':parent['tree']['sha'],'tree':entries})
     commit=api('POST','/git/commits',{'message':'Preserve all collected matched-pilot histories and missing assignments','tree':tree['sha'],'parents':[head]})
     api('PATCH','/git/refs/heads/'+a.branch,{'sha':commit['sha'],'force':False})

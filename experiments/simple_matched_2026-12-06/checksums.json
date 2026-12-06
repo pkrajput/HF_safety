@@ -1,8 +1,8 @@
 {
   "archive": "results.tar.gz",
-  "sha256": "fe8dc4d33c76f1f289c1086504bb0a00effaa18b6941fb388c0a42de7a23cecf",
-  "bytes": 270580,
-  "files": 346,
+  "sha256": "6e769bbe8341e1f2c3ab31389f4a5dff2b458733ea64fcb369b43ea0763626e0",
+  "bytes": 302640,
+  "files": 451,
   "scope": "Complete frozen cohort evidence, including missing assignments; no weights or credentials.",
   "counts": {
     "qwen3_base": {
@@ -17,7 +17,7 @@
     },
     "llama31_base": {
       "assigned": 60,
-      "finished": 15,
+      "finished": 60,
       "errors": 0
     },
     "llama31_instruct": {

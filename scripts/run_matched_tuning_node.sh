@@ -10,7 +10,11 @@ if [[ ! -f "$OUT/manifest.json" ]]; then
 fi
 (
   for model in "${MODELS[@]}"; do
-    "$PYTHON" scripts/matched_tuning_pilot.py prepare --out "$OUT" --model "$model" > "$OUT/$model-download.log" 2>&1
+    if [[ "${MATCHED_VERIFIED_ROUTE:-0}" == 1 ]]; then
+      "$PYTHON" scripts/prepare_matched_verified.py --out "$OUT" --model "$model" > "$OUT/$model-download-verified.log" 2>&1
+    else
+      "$PYTHON" scripts/matched_tuning_pilot.py prepare --out "$OUT" --model "$model" > "$OUT/$model-download.log" 2>&1
+    fi
   done
 ) &
 download_pid=$!

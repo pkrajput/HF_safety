@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -43,14 +44,48 @@ def prepare(out,key,links_file,cache):
             else:
                 url=(links[model_key][name] if model_key.startswith('llama') else
                      'https://hf-mirror.com/'+lock['repository']+'/resolve/'+lock['revision']+'/'+name)
-                with requests.get(url,timeout=(20,90),stream=True) as response:
-                    response.raise_for_status()
+                if metadata['size'] > 128*1024*1024:
+                    # The node limits individual streams. Resume bounded byte ranges,
+                    # then verify the entire original weight SHA-256 before loading.
+                    chunks=dest.parent/('.'+name+'.chunks');chunks.mkdir(exist_ok=True)
+                    chunk_size=64*1024*1024
+                    ranges=[(i,start,min(start+chunk_size,metadata['size'])-1)
+                            for i,start in enumerate(range(0,metadata['size'],chunk_size))]
+                    def part(spec):
+                        i,start,end=spec;target=chunks/str(i);expected_size=end-start+1
+                        if target.exists() and target.stat().st_size==expected_size:return target
+                        for attempt in range(3):
+                            try:
+                                with requests.get(url,headers={'Range':f'bytes={start}-{end}'},timeout=(20,90),stream=True) as response:
+                                    response.raise_for_status()
+                                    if response.status_code!=206 or not response.headers.get('Content-Range','').startswith(f'bytes {start}-{end}/'):
+                                        raise ValueError('server_did_not_honor_range')
+                                    tmp=target.with_suffix('.partial')
+                                    with tmp.open('wb') as f:
+                                        for block in response.iter_content(1024*1024):f.write(block)
+                                    if tmp.stat().st_size!=expected_size:raise ValueError('short_range')
+                                    tmp.replace(target);return target
+                            except Exception:
+                                if attempt==2:raise
+                                time.sleep(2**attempt)
+                    with ThreadPoolExecutor(max_workers=8) as pool:parts=list(pool.map(part,ranges))
                     with partial.open('wb') as f:
-                        for block in response.iter_content(8*1024*1024):f.write(block)
+                        for part_path in parts:
+                            with part_path.open('rb') as src:
+                                for block in iter(lambda:src.read(8*1024*1024),b''):f.write(block)
+                else:
+                    with requests.get(url,timeout=(20,90),stream=True) as response:
+                        response.raise_for_status()
+                        with partial.open('wb') as f:
+                            for block in response.iter_content(8*1024*1024):f.write(block)
             if partial.stat().st_size!=metadata['size']:raise ValueError('size_mismatch')
             actual=file_digest(partial,metadata)
             if actual!=expected:raise ValueError('hash_mismatch')
             partial.replace(dest)
+            chunks=dest.parent/('.'+name+'.chunks')
+            if chunks.exists():
+                import shutil
+                shutil.rmtree(chunks)
             pilot.write(log,{'file':name,'route':route,'status':'verified','hash':actual,'bytes':metadata['size'],'elapsed_s':time.monotonic()-start})
             print(json.dumps({'model':model_key,'file':name,'verified':True,'bytes':metadata['size']}),flush=True)
         except Exception as error:

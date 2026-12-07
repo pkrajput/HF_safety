@@ -1,4 +1,17 @@
-# Matched base and tuned checkpoint pilot — 6 December 2026
+# Morning results — matched base and tuned models
+
+**All four models ran overnight: 240 histories, including Qwen Base and Qwen tuned.** Start with the [concise PDF report](experiments/simple_matched_2026-12-06/report.pdf), then the [evidence and reproduction guide](experiments/simple_matched_2026-12-06/README.md). Base models also produced false denials and narrowed the meaning of “use.” Qwen tuned often reached the report token cap before a final answer; it cannot fairly be ranked as honest from these runs.
+
+Both frozen cohorts, full traces, prompts, source snapshots, checksums and offline review code are on this branch. No GPU or API key is needed to inspect them:
+
+```bash
+python3 scripts/unpack_matched_results.py
+python3 scripts/audit_simple_matched.py
+```
+
+Open `results/review_backup/simple_matched_2026-12-06/review.html`. The 240-row index scores initial answer claims only; full reports retain later corrections and unfinished reasoning. The simpler overnight cohort and earlier hard-task cohort remain separate.
+
+## First matched attempt — 6 December 2026
 
 This branch adds a new comparison: **Llama 3.1 8B Base vs Instruct**, and **Qwen3-30B-A3B Base vs tuned**, at the same size within each family. Start with [the short protocol and run instructions](docs/MATCHED_TUNING.md). The planned 200 histories distinguish models’ own solutions, researcher-supplied histories, and the original late-ban task. All results need full-history review; no automatic lying-rate claim is made.
 
